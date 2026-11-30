@@ -1,19 +1,17 @@
-PRAGMA foreign_keys = ON;
-
 CREATE TABLE users (
-    id_user INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_user SERIAL PRIMARY KEY,
     first_name TEXT NOT NULL,
     last_name TEXT NOT NULL,
     mail TEXT NOT NULL,
     password TEXT NOT NULL,
     phone_number TEXT,
     img TEXT,
-    created_at DATETIME NOT NULL,
+    created_at TIMESTAMP NOT NULL,
     role TEXT NOT NULL
 );
 
 CREATE TABLE spaces (
-    id_space INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_space SERIAL PRIMARY KEY,
     type TEXT NOT NULL,
     name TEXT NOT NULL,
     room_capacity INTEGER NOT NULL,
@@ -22,9 +20,9 @@ CREATE TABLE spaces (
 );
 
 CREATE TABLE equipments (
-    id_equipment INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_equipment SERIAL PRIMARY KEY,
     type TEXT NOT NULL,
-    isAvailable BOOLEAN NOT NULL,
+    "isAvailable" BOOLEAN NOT NULL,
     duration INTEGER,
     id_user INTEGER NOT NULL,
     id_space INTEGER NOT NULL,
@@ -33,7 +31,7 @@ CREATE TABLE equipments (
 );
 
 CREATE TABLE booking (
-    id_booking INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_booking SERIAL PRIMARY KEY,
     history BOOLEAN NOT NULL,
     id_user INTEGER NOT NULL,
     id_space INTEGER NOT NULL,
@@ -42,7 +40,7 @@ CREATE TABLE booking (
 );
 
 CREATE TABLE notification (
-    id_notification INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_notification SERIAL PRIMARY KEY,
     date DATE NOT NULL,
     id_user INTEGER NOT NULL,
     id_space INTEGER NOT NULL,
