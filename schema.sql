@@ -39,6 +39,18 @@ CREATE TABLE booking (
     FOREIGN KEY (id_space) REFERENCES spaces(id_space)
 );
 
+CREATE TABLE planning (
+    id_planning SERIAL PRIMARY KEY,
+    date DATE NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
+    status TEXT NOT NULL,
+    id_booking INTEGER UNIQUE,
+    id_space INTEGER,
+    FOREIGN KEY (id_booking) REFERENCES booking(id_booking),
+    FOREIGN KEY (id_space) REFERENCES spaces(id_space)
+);
+
 CREATE TABLE notification (
     id_notification SERIAL PRIMARY KEY,
     date DATE NOT NULL,
