@@ -1,8 +1,6 @@
--- schéma de la bdd CoWork'Space (PostgreSQL 16)
--- avec docker c'est lancé tout seul au 1er démarrage du conteneur db
--- sinon : psql -U postgres -d coworkspace -f database/init.sql
 
--- besoin de ça pour la contrainte qui bloque les résas qui se chevauchent
+
+
 CREATE EXTENSION IF NOT EXISTS btree_gist;
 
 -- enums
@@ -13,9 +11,7 @@ CREATE TYPE space_type        AS ENUM ('DESK', 'MEETING_ROOM');
 CREATE TYPE booking_status    AS ENUM ('CONFIRMED', 'CANCELLED');
 CREATE TYPE notification_type AS ENUM ('BOOKING_CONFIRMATION', 'BOOKING_REMINDER', 'BOOKING_CANCELLATION');
 
--- users
--- PENDING = inscrit mais pas encore validé par un admin
--- INACTIVE = compte désactivé
+
 CREATE TABLE users (
     id                SERIAL       PRIMARY KEY,
     first_name        VARCHAR(100) NOT NULL,
@@ -31,8 +27,6 @@ CREATE TABLE users (
     updated_at        TIMESTAMPTZ  NOT NULL DEFAULT now()
 );
 
--- tokens pour valider l'email et pour le mdp oublié
--- on garde que le hash, pas le token envoyé par mail
 CREATE TABLE auth_tokens (
     id         SERIAL          PRIMARY KEY,
     user_id    INTEGER         NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -45,10 +39,7 @@ CREATE TABLE auth_tokens (
 
 CREATE INDEX idx_auth_tokens_user ON auth_tokens (user_id);
 
--- postes (DESK) et salles de réunion
--- position_x/y + width/height = où c'est sur le plan
--- is_available à false si l'espace est hors service
--- libre/occupé on le calcule avec les résas, pas besoin de colonne
+
 CREATE TABLE spaces (
     id           SERIAL       PRIMARY KEY,
     name         VARCHAR(100) NOT NULL UNIQUE,
@@ -68,8 +59,6 @@ CREATE TABLE spaces (
     CONSTRAINT chk_spaces_size CHECK (width > 0 AND height > 0)
 );
 
--- liste des équipements (vidéoproj, écran, whiteboard...)
--- table de liaison avec spaces pour pouvoir filtrer par équipement
 CREATE TABLE equipment (
     id          SERIAL       PRIMARY KEY,
     name        VARCHAR(100) NOT NULL UNIQUE,
@@ -86,10 +75,6 @@ CREATE TABLE space_equipment (
 
 CREATE INDEX idx_space_equipment_equipment ON space_equipment (equipment_id);
 
--- résas récurrentes (genre tous les mardis 9h-12h)
--- la série garde la règle, et chaque date est une ligne dans bookings
--- avec series_id -> on peut modifier/annuler une seule date
--- day_of_week : 1 = lundi, 7 = dimanche
 CREATE TABLE booking_series (
     id          SERIAL       PRIMARY KEY,
     user_id     INTEGER      NOT NULL REFERENCES users(id)  ON DELETE CASCADE,
@@ -107,10 +92,7 @@ CREATE TABLE booking_series (
     CONSTRAINT chk_series_dates CHECK (end_date >= start_date)
 );
 
--- réservations
--- l'historique c'est juste les résas avec end_at dans le passé
--- no_overlapping_bookings : impossible d'avoir 2 résas confirmées
--- sur le même espace en même temps (le souci qu'ils avaient avec Excel)
+
 CREATE TABLE bookings (
     id           SERIAL         PRIMARY KEY,
     user_id      INTEGER        NOT NULL REFERENCES users(id)  ON DELETE CASCADE,
@@ -136,8 +118,7 @@ CREATE INDEX idx_bookings_user_start  ON bookings (user_id, start_at);
 CREATE INDEX idx_bookings_space_start ON bookings (space_id, start_at);
 CREATE INDEX idx_bookings_series      ON bookings (series_id);
 
--- notifs par mail : confirmation, rappel 24h avant, annulation
--- sent_at null = pas encore envoyé
+
 CREATE TABLE notifications (
     id         SERIAL            PRIMARY KEY,
     user_id    INTEGER           NOT NULL REFERENCES users(id)    ON DELETE CASCADE,

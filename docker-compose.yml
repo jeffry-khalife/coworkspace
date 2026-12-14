@@ -13,7 +13,6 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
-      # lancés dans l'ordre, seulement si le volume est vide (1er démarrage)
       - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
       - ./database/sample-data.sql:/docker-entrypoint-initdb.d/02-sample-data.sql:ro
     healthcheck:
