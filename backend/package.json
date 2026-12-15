@@ -1,0 +1,10 @@
+{
+  "name": "coworkspace-backend-launcher",
+  "private": true,
+  "scripts": {
+    "postinstall": "npm --prefix node-express install",
+    "dev": "npm --prefix node-express run dev",
+    "start": "npm --prefix node-express start",
+    "test": "npm --prefix node-express test"
+  }
+}
