@@ -23,6 +23,7 @@ export default function App() {
   const [spaces, setSpaces] = useState([]);
   const [bookings, setBookings] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
+  const [reservedSpaceId, setReservedSpaceId] = useState(null);
   const [search, setSearch] = useState('');
   const [filters, setFilters] = useState({ type: '', equipment: '', capacity: '' });
   const [notice, setNotice] = useState('');
@@ -70,10 +71,16 @@ export default function App() {
 
   const saveBooking = (data) => act(async () => {
     if (editBooking) await updateBooking(token, editBooking.id, data);
-    else await createBooking(token, data);
+    else {
+      await createBooking(token, data);
+      setSelectedId(data.spaceId);
+      const reservedSpace = spaces.find((space) => Number(space.id) === data.spaceId);
+      setReservedSpaceId(reservedSpace?.type === 'desk' ? data.spaceId : null);
+    }
     setNotice(editBooking ? 'Réservation modifiée.' : 'Réservation créée.');
     setEditBooking(null);
     await loadData();
+    if (!editBooking) setView('espaces');
   });
 
   const book = (booking = null) => {
@@ -93,7 +100,9 @@ export default function App() {
         {view === 'espaces' && <section>
           <Home onStart={() => setView('inscription')} />
           <Spaces count={spaces.length} spaces={visibleSpaces} filters={filters} onFiltersChange={setFilters}
-            selectedId={selectedId} onSelect={setSelectedId} onBook={() => book()} onLogin={() => setView('connexion')} />
+            selectedId={selectedId} reservedSpaceId={reservedSpaceId}
+            onReservationHandled={() => setReservedSpaceId(null)}
+            onSelect={setSelectedId} onBook={() => book()} onLogin={() => setView('connexion')} />
         </section>}
         <ProtectedRoute>
           {view === 'nouvelle-reservation' && <BookingForm key={editBooking?.id ?? 'new'} spaces={spaces} selectedId={selectedId} booking={editBooking}
