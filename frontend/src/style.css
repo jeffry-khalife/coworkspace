@@ -72,10 +72,22 @@ input:focus, select:focus { border-color: #8394dc; box-shadow: 0 0 0 3px #3956ba
 .floor-zone-labels span:last-child { background: #eef3f6; }
 .floor-zone-labels b { color: #34465b; font-size: 11px; letter-spacing: .04em; }
 .floor-canvas { height: clamp(440px, 48vw, 620px); overflow: hidden; background: linear-gradient(145deg, #eef1f0, #e1e7e7); }
-.floor-canvas canvas { cursor: grab; touch-action: none; }
+.floor-canvas canvas { height: 100%; cursor: grab; touch-action: none; }
 .floor-canvas canvas:active { cursor: grabbing; }
 .floor-caption { display: flex; justify-content: space-between; gap: 12px; padding: 9px 16px 14px; color: #687583; font-size: 12px; }
 .floor-caption span { display: inline-flex; align-items: center; gap: 6px; }
+.plan-zones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 12px 16px 16px; border-top: 1px solid var(--line); color: #4b5866; font-size: 11px; }
+.plan-zone h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 11px; letter-spacing: .04em; }
+.plan-zone h4::before { width: 10px; height: 10px; border-radius: 3px; content: ''; }
+.plan-zone ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.zone-bleue h4 { color: #2f6fb3; }
+.zone-bleue h4::before { background: #bcd6ef; }
+.zone-rouge h4 { color: #c4473a; }
+.zone-rouge h4::before { background: #f0c2bb; }
+.zone-jaune h4 { color: #a98418; }
+.zone-jaune h4::before { background: #f2e2a6; }
+.zone-verte h4 { color: #4c8f3a; }
+.zone-verte h4::before { background: #cfe6bd; }
 .caption-dot { width: 7px; height: 7px; border-radius: 50%; background: #64a383; }
 .caption-dot.dot-busy { background: #d78368; }
 .drag-tip { color: #89919b; font-size: 10px; }
@@ -192,6 +204,7 @@ footer .brand-icon { width: 24px; height: 24px; font-size: 16px; }
   .floor-zone-labels { flex-direction: column; padding: 5px 12px 9px; font-size: 11px; }
   .floor-zone-labels b { font-size: 10px; }
   .floor-canvas { height: 440px; }
+  .plan-zones { grid-template-columns: 1fr 1fr; padding: 10px 12px 12px; }
   .floor-caption { flex-direction: column; gap: 5px; padding-right: 12px; padding-left: 12px; font-size: 11px; }
   .space-list { grid-template-columns: repeat(2, 1fr); }
   .week-grid { grid-template-columns: repeat(7, minmax(82px, 1fr)); overflow-x: auto; }
