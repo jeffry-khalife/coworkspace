@@ -29,7 +29,7 @@ router.get('/admin/users', auth, admin, async (_req, res, next) => {
   try {
     const result = await pool.query(
       `SELECT id, email, first_name, last_name, status = 'ACTIVE' AS active, email_verified_at IS NOT NULL AS email_verified
-       FROM users ORDER BY created_at DESC, id DESC`
+       FROM users WHERE role = 'MEMBER' ORDER BY created_at DESC, id DESC`
     );
     return res.json(result.rows);
   } catch (error) { return next(error); }
@@ -47,6 +47,17 @@ router.patch('/admin/users/:id', auth, admin, async (req, res, next) => {
     );
     if (!result.rowCount) throw httpError(404, 'Membre introuvable.');
     return res.json(result.rows[0]);
+  } catch (error) { return next(error); }
+});
+
+router.delete('/admin/users/:id', auth, admin, async (req, res, next) => {
+  try {
+    const result = await pool.query(
+      `DELETE FROM users WHERE id = $1 AND role = 'MEMBER' RETURNING id`,
+      [req.params.id]
+    );
+    if (!result.rowCount) throw httpError(404, 'Membre introuvable.');
+    return res.status(204).end();
   } catch (error) { return next(error); }
 });
 
